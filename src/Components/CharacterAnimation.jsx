@@ -9,8 +9,9 @@ export default function CharacterAnimation() {
     const ctx = canvas.getContext("2d");
 
     const updateSize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      const parent = canvas.parentElement;
+      canvas.width = parent ? parent.clientWidth : window.innerWidth;
+      canvas.height = parent ? parent.clientHeight : window.innerHeight;
     };
     updateSize();
 
@@ -112,10 +113,16 @@ export default function CharacterAnimation() {
     };
 
     window.addEventListener("resize", handleResize);
+    let resizeObserver = null;
+    if (typeof ResizeObserver !== "undefined" && canvas.parentElement) {
+      resizeObserver = new ResizeObserver(handleResize);
+      resizeObserver.observe(canvas.parentElement);
+    }
 
     return () => {
       if (frameInterval) clearInterval(frameInterval);
       window.removeEventListener("resize", handleResize);
+      if (resizeObserver) resizeObserver.disconnect();
     };
   }, []);
 
@@ -126,7 +133,7 @@ export default function CharacterAnimation() {
     >
       <canvas
         ref={canvasRef}
-        className="h-full w-full object-cover [filter:contrast(1.08)_brightness(0.95)_drop-shadow(0_0_40px_rgba(153,27,27,0.45))]"
+        className="h-full w-full object-cover [filter:contrast(1.12)_saturate(0.8)_drop-shadow(0_16px_42px_rgba(0,0,0,0.75))]"
       />
     </div>
   );

@@ -12,7 +12,7 @@ import Contact from "./Pages/Contact";
 function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <main className="min-h-screen w-full bg-[#060506] text-[#F5EFEA]">
+      <main className="min-h-screen w-full bg-[#CECECC] text-[#111111]">
         <Home />
         <Work />
         <Exp />

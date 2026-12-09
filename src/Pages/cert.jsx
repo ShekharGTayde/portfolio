@@ -30,26 +30,24 @@ const Certificate = () => {
   return (
     <section
       id="cert"
-      className="relative w-full overflow-hidden border-t border-red-950/60 bg-[#060506] px-4 py-20 sm:px-8"
+      className="relative w-full overflow-hidden bg-[#0B0B0B] px-5 py-20 sm:px-8 text-white"
     >
-      <div className="relative z-10 mx-auto max-w-6xl">
+      <div className="mx-auto max-w-[1440px]">
+        <div className="mb-10 flex items-center justify-between border-b border-white/15 pb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-white/65">
+          <span>^07 Credentials</span>
+          <span>Learning · Certified · Applied</span>
+        </div>
+
         <Motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.55, ease: "easeOut" }}
-          className="mb-14 text-center"
+          transition={{ duration: 0.5 }}
+          className="mb-12"
         >
-          <p className="mb-2 font-mono text-xs uppercase tracking-[0.3em] text-red-500">
-            Clearance // Verified
-          </p>
-          <h1 className="font-display text-4xl sm:text-7xl md:text-8xl font-black tracking-[0.08em] text-[#F5EFEA]">
+          <h1 className="font-display text-3xl sm:text-5xl md:text-6xl font-bold uppercase tracking-[-0.03em] text-white">
             CERTIFICATES
           </h1>
-          <div className="mx-auto mt-3 h-[2px] w-24 bg-gradient-to-r from-transparent via-red-600 to-transparent" />
-          <p className="mt-4 text-sm sm:text-base text-[#B5ACA6]">
-            Learning. Certified. Applied
-          </p>
         </Motion.div>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">

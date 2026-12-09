@@ -1,35 +1,31 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Cinzel", Georgia, serif;
-  --font-poster: "Bebas Neue", Impact, sans-serif;
-  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-display: "Syncopate", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 :root {
-  color-scheme: dark;
-  --bg-obsidian: #060506;
-  --bg-surface: #110b0d;
-  --bg-elevated: #1a1013;
-  --crimson-deep: #450a0a;
-  --crimson-core: #991b1b;
-  --crimson-razor: #dc2626;
-  --ivory-ink: #f5efea;
-  --ash-muted: #b5aca6;
+  --stray-red: #ae0909;
+  --stray-red-dark: #7d0505;
+  --stray-grey: #cececc;
+  --stray-grey-light: #dadad8;
+  --stray-black: #0b0b0b;
+  --stray-ink: #111111;
 }
 
 html,
 body {
   font-family: var(--font-sans);
-  background-color: var(--bg-obsidian);
-  color: var(--ivory-ink);
+  background-color: var(--stray-grey);
+  color: var(--stray-ink);
   width: 100%;
   margin: 0;
   padding: 0;
   overflow-x: hidden;
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.5;
 }
 
 h1,
@@ -37,52 +33,36 @@ h1,
   font-family: var(--font-display);
 }
 
-.font-poster {
-  font-family: var(--font-poster);
-}
-
-/* Custom dark crimson scrollbar */
+/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #060506;
+  background: #cececc;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #450a0a;
-  border-radius: 4px;
+  background: #ae0909;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #991b1b;
+  background: #0b0b0b;
 }
 
-/* Hero Crimson Marquee */
-.noir-marquee-track {
-  display: flex;
-  width: max-content;
-  animation: noir-marquee 22s linear infinite;
-}
-
-@keyframes noir-marquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.stroke-crimson {
-  -webkit-text-stroke: 1.5px rgba(245, 239, 234, 0.88);
-  color: transparent;
-}
-
-.stroke-red {
-  -webkit-text-stroke: 1.5px #dc2626;
-  color: transparent;
+/* Chrome metallic disc badge seen in reference */
+.chrome-disc {
+  background: radial-gradient(
+    circle at 32% 28%,
+    #ffffff 0%,
+    #d4d4d2 28%,
+    #7f7f7d 62%,
+    #3f3f3d 84%,
+    #c6c6c4 100%
+  );
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.9),
+    0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
 /* Skills infinite marquee */
@@ -105,19 +85,6 @@ h1,
   }
 }
 
-/* Subtle noir atmospheric radial + grid */
-.noir-vignette {
-  background:
-    radial-gradient(circle at 50% 38%, rgba(153, 27, 27, 0.24) 0%, rgba(69, 10, 10, 0.12) 35%, rgba(6, 5, 6, 0.96) 76%);
-}
-
-.noir-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(220, 38, 38, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(220, 38, 38, 0.06) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
 /* 3D Perspective Card Utilities */
 .perspective {
   perspective: 1200px;
@@ -133,7 +100,6 @@ h1,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .noir-marquee-track,
   .skill-marquee {
     animation: none;
   }

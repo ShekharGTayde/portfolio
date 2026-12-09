@@ -145,40 +145,94 @@ const projects = [
 
 const Work = () => {
   return (
-    <section
-      id="work"
-      className="relative w-full overflow-hidden border-t border-red-950/60 bg-[#0A0607] px-4 py-20 sm:px-8 lg:px-12"
-    >
-      {/* Atmospheric crimson glow */}
-      <div
-        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-96 w-[700px] rounded-full bg-red-900/15 blur-[140px]"
-        aria-hidden="true"
-      />
+    <section id="work" className="w-full overflow-hidden">
+      {/* Concrete-Grey Editorial Manifesto Intro (STRAY style) */}
+      <div className="bg-[#CECECC] px-5 py-16 sm:px-8 sm:py-24 text-[#111111]">
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-8 flex items-center justify-between border-b border-[#111111]/20 pb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[#454543]">
+            <span>^02 Manifesto</span>
+            <span>Engineering &amp; Design</span>
+          </div>
 
-      <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-center">
-        <Motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.55, ease: "easeOut" }}
-          className="mb-14 text-center"
-        >
-          <p className="mb-2 font-mono text-xs uppercase tracking-[0.3em] text-red-500">
-            Operations // Archive
-          </p>
-          <h1 className="font-display text-5xl sm:text-7xl md:text-8xl font-black tracking-[0.08em] text-[#F5EFEA]">
-            WORK
-          </h1>
-          <div className="mx-auto mt-3 h-[2px] w-24 bg-gradient-to-r from-transparent via-red-600 to-transparent" />
-          <p className="mt-4 text-sm sm:text-base text-[#B5ACA6]">
-            Showcasing My Creations
-          </p>
-        </Motion.div>
+          <Motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.55, ease: "easeOut" }}
+            className="text-center"
+          >
+            <h2 className="font-display text-2xl sm:text-4xl md:text-5xl font-bold uppercase leading-[1.15] tracking-[-0.02em] text-[#111111]">
+              We build products that
+              <br className="hidden sm:block" /> don&apos;t ask for
+            </h2>
 
-        <div className="flex w-full flex-col items-center gap-8 sm:gap-10">
-          {projects.map((project, index) => (
-            <ProjectCard key={project.title} index={index} {...project} />
-          ))}
+            {/* Center Visual Accent Strip flanked by Swiss micro copy */}
+            <div className="my-10 grid grid-cols-1 items-center gap-6 md:grid-cols-12">
+              <p className="md:col-span-3 text-left text-xs leading-relaxed text-[#990707] font-medium">
+                Full-stack web architectures engineered for speed, real-time
+                responsiveness, and visual clarity.
+              </p>
+
+              <div className="md:col-span-6 grid grid-cols-2 gap-3">
+                <div className="aspect-[4/3] overflow-hidden bg-[#AE0909]">
+                  <img
+                    src="/cybershield.png"
+                    alt="CyberShield featured visual"
+                    className="h-full w-full object-cover mix-blend-luminosity opacity-90"
+                  />
+                </div>
+                <div className="aspect-[4/3] overflow-hidden bg-[#0B0B0B]">
+                  <img
+                    src="/chaosguard.png"
+                    alt="ChaosGuard featured visual"
+                    className="h-full w-full object-cover grayscale contrast-125 opacity-90"
+                  />
+                </div>
+              </div>
+
+              <p className="md:col-span-3 text-left md:text-right text-xs leading-relaxed text-[#990707] font-medium">
+                From AI-driven resilience toolkits to 3D interactive web apps
+                and real-time platforms.
+              </p>
+            </div>
+
+            <p className="font-display text-2xl sm:text-4xl md:text-5xl font-bold uppercase leading-[1.15] tracking-[-0.02em] text-[#111111]">
+              Attention —
+              <br className="hidden sm:block" /> They take it
+            </p>
+          </Motion.div>
+        </div>
+      </div>
+
+      {/* Vivid Red SELECTED WORK 26 Showcase Band */}
+      <div className="bg-[#AE0909] px-5 py-16 sm:px-8 sm:py-24 text-white">
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-10 flex items-center justify-between border-b border-white/25 pb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-white/85">
+            <span>^03 Archive</span>
+            <span>Selected Projects</span>
+          </div>
+
+          <Motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.55, ease: "easeOut" }}
+            className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end"
+          >
+            <h1 className="font-display text-3xl sm:text-5xl md:text-6xl font-bold uppercase leading-[1.02] tracking-[-0.03em] text-white">
+              SELECTED
+              <span className="block">WORK 26</span>
+            </h1>
+            <p className="max-w-xs font-mono text-xs uppercase tracking-[0.16em] text-white/80">
+              Showcasing 07 full-stack, AI, and interactive web builds.
+            </p>
+          </Motion.div>
+
+          <div className="flex flex-col gap-6">
+            {projects.map((project, index) => (
+              <ProjectCard key={project.title} index={index} {...project} />
+            ))}
+          </div>
         </div>
       </div>
     </section>

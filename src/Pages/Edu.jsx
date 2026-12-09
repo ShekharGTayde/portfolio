@@ -1,10 +1,10 @@
 import React from "react";
 import { motion as Motion } from "motion/react";
-import { GraduationCap } from "lucide-react";
 import educationImg from "../assets/education.jpg";
 
 const educationList = [
   {
+    code: "^01",
     degree: "Bachelor of Technology (B.TECH) - ECE",
     institution: "Maharashtra Institute of Technology",
     period: "2023 - 2027 | CSN, MH",
@@ -14,6 +14,7 @@ const educationList = [
     slicePos: "0% center",
   },
   {
+    code: "^02",
     degree: "MERN Stack Web Development",
     institution: "Physics Wallah",
     period: "2022 - 2023",
@@ -23,6 +24,7 @@ const educationList = [
     slicePos: "50% center",
   },
   {
+    code: "^03",
     degree: "12th HSC – Science Stream (Maharashtra State Board)",
     institution: "Vivekanand College",
     period: "2021 - 2022 | CSN, MH",
@@ -37,95 +39,76 @@ const Edu = () => {
   return (
     <section
       id="edu"
-      className="relative w-full overflow-hidden bg-[#0A0607] px-4 py-20 sm:px-8"
+      className="relative w-full overflow-hidden bg-[#CECECC] px-5 py-20 sm:px-8 text-[#111111]"
     >
-      <div
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-96 w-[680px] rounded-full bg-red-900/15 blur-[140px]"
-        aria-hidden="true"
-      />
+      <div className="mx-auto max-w-[1440px]">
+        <div className="mb-10 flex items-center justify-between border-b border-[#111111]/20 pb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[#454543]">
+          <span>^06 Education</span>
+          <span>Academic Foundation</span>
+        </div>
 
-      <div className="relative z-10 mx-auto max-w-6xl">
         <Motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.55, ease: "easeOut" }}
-          className="mb-14 text-center"
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end"
         >
-          <p className="mb-2 font-mono text-xs uppercase tracking-[0.3em] text-red-500">
-            Foundation // Credentials
-          </p>
-          <h1 className="font-display text-4xl sm:text-7xl md:text-8xl font-black tracking-[0.08em] text-[#F5EFEA]">
+          <h1 className="font-display text-3xl sm:text-5xl md:text-6xl font-bold uppercase tracking-[-0.03em] text-[#111111]">
             EDUCATION
           </h1>
-          <div className="mx-auto mt-3 h-[2px] w-24 bg-gradient-to-r from-transparent via-red-600 to-transparent" />
-          <p className="mt-4 text-sm sm:text-base text-[#B5ACA6]">
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#990707]">
             Building Knowledge Step by Step
           </p>
         </Motion.div>
 
-        <div className="perspective grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {educationList.map((edu, index) => (
             <Motion.article
               key={edu.degree}
-              initial={{ opacity: 0, rotateX: 12, y: 28 }}
-              whileInView={{ opacity: 1, rotateX: 0, y: 0 }}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{
-                duration: 0.55,
-                delay: index * 0.12,
-                ease: "easeOut",
-              }}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-red-900/45 bg-[#120C0E] shadow-[0_18px_45px_rgba(0,0,0,0.75)] transition-colors duration-200 hover:border-red-600/70"
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              className="group flex flex-col justify-between border border-[#111111]/20 bg-[#D8D8D6] transition-colors duration-200 hover:border-[#AE0909]"
             >
-              {/* Crimson-noir sliced header visual */}
-              <div className="relative h-28 w-full overflow-hidden border-b border-red-900/40 bg-[#080506]">
-                <div
-                  className="h-full w-full opacity-45 grayscale contrast-125 transition-transform duration-500 group-hover:scale-105"
-                  style={{
-                    backgroundImage: `url(${educationImg})`,
-                    backgroundSize: "300% 100%",
-                    backgroundPosition: edu.slicePos,
-                    backgroundRepeat: "no-repeat",
-                  }}
-                  aria-hidden="true"
-                />
-                <div
-                  className="absolute inset-0 bg-gradient-to-t from-[#120C0E] via-red-950/45 to-transparent"
-                  aria-hidden="true"
-                />
-                <div className="absolute bottom-3 left-5 flex items-center gap-2">
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-red-700/60 bg-red-950/80 text-red-400">
-                    <GraduationCap className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <span className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-red-300">
-                    0{index + 1}
+              <div>
+                <div className="relative h-28 w-full overflow-hidden border-b border-[#111111]/20 bg-[#0B0B0B]">
+                  <div
+                    className="h-full w-full grayscale contrast-125 opacity-60 transition-transform duration-500 group-hover:scale-105"
+                    style={{
+                      backgroundImage: `url(${educationImg})`,
+                      backgroundSize: "300% 100%",
+                      backgroundPosition: edu.slicePos,
+                      backgroundRepeat: "no-repeat",
+                    }}
+                    aria-hidden="true"
+                  />
+                  <span className="absolute top-3 left-3 bg-[#AE0909] px-2.5 py-1 font-mono text-[11px] font-bold text-white">
+                    {edu.code}
                   </span>
                 </div>
-              </div>
 
-              {/* Card Body */}
-              <div className="flex flex-1 flex-col justify-between p-6">
-                <div>
-                  <h3 className="font-display text-lg sm:text-xl font-bold leading-snug text-[#F5EFEA]">
+                <div className="p-6">
+                  <h3 className="font-display text-lg font-bold uppercase leading-snug tracking-tight text-[#111111]">
                     {edu.degree}
                   </h3>
-                  <p className="mt-2 text-sm font-semibold text-red-400">
+                  <p className="mt-2 text-sm font-semibold text-[#990707]">
                     {edu.institution}
                   </p>
-                  <p className="mt-1 font-mono text-xs text-[#8F8580]">
+                  <p className="mt-1 font-mono text-xs text-[#4A4A48]">
                     {edu.period}
                   </p>
-                  <p className="mt-4 text-sm leading-relaxed text-[#C9C0BB]">
+                  <p className="mt-4 text-sm leading-relaxed text-[#2C2C2A]">
                     {edu.description}
                   </p>
                 </div>
+              </div>
 
-                <div className="mt-6 border-t border-red-950/70 pt-4">
-                  <span className="inline-block rounded-md border border-red-800/50 bg-red-950/50 px-3 py-1 font-mono text-xs font-semibold text-red-200">
-                    {edu.score}
-                  </span>
-                </div>
+              <div className="border-t border-[#111111]/15 px-6 py-4">
+                <span className="inline-block bg-[#111111] px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-white">
+                  {edu.score}
+                </span>
               </div>
             </Motion.article>
           ))}

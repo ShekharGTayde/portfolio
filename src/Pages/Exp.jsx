@@ -1,129 +1,107 @@
-import React, { useRef } from "react";
-import { motion as Motion, useScroll, useTransform } from "motion/react";
+import React, { useState } from "react";
+import { motion as Motion } from "motion/react";
 
 const experiences = [
   {
+    code: "^01",
     role: "Software Developer (Open Source)",
     company: "Pouranik (GSSOC-2025)",
     duration: "June 2025",
     details:
-      "Pouranik is a digital library platform aimed at providing easy access to educational and cultural resources. It allows users to browse, read, and contribute content digitally, making knowledge more accessible. Contributed to the development and improvement of the Pouranik project as part of GSSoC.",
+      "Pouranik is a digital library platform aimed at providing easy access to educational and cultural resources. Contributed to the development and improvement of the Pouranik project as part of GSSoC.",
   },
   {
+    code: "^02",
     role: "Public Relation Lead Intern",
     company: "Training & Placement Cell, MITS",
     duration: "June 2025 - Present",
     details:
-      "Managed PR activities, coordinated events, and promoted the cell through communication channels. Coordinated with companies, student coordinators, and mentors to ensure smooth communication and event execution. Promoted engagement and participation in training sessions, mock interviews, and recruitment drives.",
+      "Managed PR activities, coordinated events, and promoted the cell through communication channels. Coordinated with companies, student coordinators, and mentors for training sessions and recruitment drives.",
   },
 ];
 
-const ExpItem = ({ exp, index }) => {
-  return (
-    <Motion.div
-      initial={{ opacity: 0, x: 28 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.5, delay: index * 0.1, ease: "easeOut" }}
-      className="relative pl-10 sm:pl-14 pb-10 last:pb-0"
-    >
-      {/* Timeline Crimson Node */}
-      <span
-        className="absolute left-[7px] sm:left-[11px] top-7 z-10 flex h-4 w-4 items-center justify-center rounded-full border-2 border-red-500 bg-[#060506] shadow-[0_0_12px_rgba(220,38,38,0.8)]"
-        aria-hidden="true"
-      >
-        <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
-      </span>
-
-      {/* Horizontal connector */}
-      <span
-        className="absolute left-[23px] sm:left-[27px] top-[35px] h-[2px] w-4 sm:w-7 bg-gradient-to-r from-red-600 to-red-900/40"
-        aria-hidden="true"
-      />
-
-      {/* Experience Dossier Card */}
-      <article className="rounded-2xl border border-red-900/45 bg-[#120C0E] p-6 sm:p-8 shadow-[0_16px_40px_rgba(0,0,0,0.7)] transition-colors duration-200 hover:border-red-600/70">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <span className="rounded border border-red-800/50 bg-red-950/60 px-3 py-1 font-mono text-xs font-medium uppercase tracking-[0.18em] text-red-300">
-            {exp.duration}
-          </span>
-          <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#8F8580]">
-            Record // 0{index + 1}
-          </span>
-        </div>
-
-        <h3 className="font-display text-xl sm:text-2xl font-bold tracking-wide text-[#F5EFEA]">
-          {exp.role}
-        </h3>
-
-        <p className="mt-1.5 text-sm sm:text-base font-semibold text-red-400">
-          {exp.company}
-        </p>
-
-        <p className="mt-4 text-sm sm:text-[15px] leading-relaxed text-[#C9C0BB]">
-          {exp.details}
-        </p>
-      </article>
-    </Motion.div>
-  );
-};
-
 const Exp = () => {
-  const sectionRef = useRef(null);
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start 75%", "end 70%"],
-  });
-
-  const lineScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   return (
     <section
-      ref={sectionRef}
       id="exp"
-      className="relative w-full overflow-hidden border-t border-red-950/60 bg-[#060506] px-4 py-20 sm:px-8"
+      className="relative w-full overflow-hidden bg-[#CECECC] pt-16 sm:pt-24 text-[#111111]"
     >
-      <div className="relative z-10 mx-auto max-w-4xl">
-        {/* Heading */}
-        <Motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.55, ease: "easeOut" }}
-          className="mb-14 text-center"
-        >
-          <p className="mb-2 font-mono text-xs uppercase tracking-[0.3em] text-red-500">
-            Service // Track Record
-          </p>
-          <h1 className="font-display text-4xl sm:text-7xl md:text-8xl font-black tracking-[0.08em] text-[#F5EFEA]">
-            EXPERIENCE
-          </h1>
-          <div className="mx-auto mt-3 h-[2px] w-24 bg-gradient-to-r from-transparent via-red-600 to-transparent" />
-          <p className="mt-4 text-sm sm:text-base text-[#B5ACA6]">
-            Early in experience. Strong in skills
-          </p>
-        </Motion.div>
-
-        {/* Timeline */}
-        <div className="relative">
-          {/* Background Rail */}
-          <div
-            className="absolute left-[14px] sm:left-[18px] top-0 bottom-0 w-[2px] bg-red-950/70"
-            aria-hidden="true"
-          >
-            <Motion.div
-              style={{ scaleY: lineScaleY }}
-              className="h-full w-full origin-top bg-gradient-to-b from-red-500 via-red-600 to-red-800 shadow-[0_0_12px_rgba(220,38,38,0.6)]"
-            />
-          </div>
-
-          <div className="flex flex-col">
-            {experiences.map((exp, i) => (
-              <ExpItem key={exp.role} exp={exp} index={i} />
-            ))}
-          </div>
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
+        {/* Top Swiss index strip */}
+        <div className="mb-10 flex items-center justify-between border-b border-[#111111]/20 pb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[#454543]">
+          <span>^04 Experience</span>
+          <span>Service &amp; Leadership</span>
+          <span className="hidden sm:inline">Timeline</span>
         </div>
+
+        {/* Interactive Swiss Table Rows (like SERVICES list in reference) */}
+        <div className="border-b border-[#111111]/25">
+          {experiences.map((exp, index) => {
+            const isActive = activeIndex === index;
+            return (
+              <Motion.button
+                key={exp.role}
+                type="button"
+                onMouseEnter={() => setActiveIndex(index)}
+                onClick={() => setActiveIndex(index)}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.45, delay: index * 0.08 }}
+                className={`w-full border-t border-[#111111]/25 px-3 py-6 sm:px-6 text-left transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#AE0909] ${
+                  isActive
+                    ? "bg-[#AE0909] text-white"
+                    : "bg-transparent text-[#111111] hover:bg-[#AE0909] hover:text-white"
+                }`}
+              >
+                <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-12 md:items-center">
+                  <div className="md:col-span-5 flex items-baseline gap-3">
+                    <span
+                      className={`font-mono text-[11px] font-semibold ${
+                        isActive ? "text-white/80" : "text-[#990707]"
+                      }`}
+                    >
+                      {exp.code}
+                    </span>
+                    <div>
+                      <h3 className="font-display text-base sm:text-xl font-bold uppercase tracking-tight">
+                        {exp.role}
+                      </h3>
+                      <p
+                        className={`mt-1 font-mono text-xs uppercase tracking-wider ${
+                          isActive ? "text-white/85" : "text-[#4A4A48]"
+                        }`}
+                      >
+                        {exp.company}
+                      </p>
+                    </div>
+                  </div>
+
+                  <p
+                    className={`md:col-span-5 text-xs sm:text-sm leading-relaxed ${
+                      isActive ? "text-white/90" : "text-[#3B3B39]"
+                    }`}
+                  >
+                    {exp.details}
+                  </p>
+
+                  <div className="md:col-span-2 md:text-right font-mono text-xs font-semibold uppercase tracking-wider">
+                    {exp.duration}
+                  </div>
+                </div>
+              </Motion.button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Giant Edge-to-Edge Black Syncopate Wordmark (matching SERVICES) */}
+      <div className="mt-12 w-full overflow-hidden px-2 sm:px-4">
+        <h2 className="font-display w-full text-center text-[10.4vw] font-bold uppercase leading-[0.86] tracking-[-0.04em] text-[#111111] select-none">
+          EXPERIENCE
+        </h2>
       </div>
     </section>
   );

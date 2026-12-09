@@ -1,130 +1,120 @@
 import React from "react";
 import { motion as Motion } from "motion/react";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { SiLeetcode } from "react-icons/si";
-import { Mail, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Footer from "../Components/Footer";
 
-const socials = [
+const contactChannels = [
   {
-    name: "GitHub",
-    handle: "@ShekharGTayde",
+    code: "^01",
+    label: "Email",
+    value: "shekhartayade410@gmail.com",
+    href: "mailto:shekhartayade410@gmail.com?subject=Portfolio%20Contact&body=Hi%20Shekhar,",
+    external: false,
+  },
+  {
+    code: "^02",
+    label: "GitHub",
+    value: "github.com/ShekharGTayde",
     href: "https://github.com/ShekharGTayde",
-    icon: <FaGithub className="h-6 w-6" aria-hidden="true" />,
+    external: true,
   },
   {
-    name: "LinkedIn",
-    handle: "in/shekhar-tayade",
+    code: "^03",
+    label: "LinkedIn",
+    value: "in/shekhar-tayade",
     href: "https://www.linkedin.com/in/shekhar-tayade/",
-    icon: <FaLinkedin className="h-6 w-6" aria-hidden="true" />,
+    external: true,
   },
   {
-    name: "LeetCode",
-    handle: "u/shekhartayde",
+    code: "^04",
+    label: "LeetCode",
+    value: "leetcode.com/u/shekhartayde",
     href: "https://leetcode.com/u/shekhartayde/",
-    icon: <SiLeetcode className="h-6 w-6" aria-hidden="true" />,
+    external: true,
   },
 ];
 
 const Contact = () => {
   return (
-    <section
-      id="contact"
-      className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden border-t border-red-950/60 bg-[#060506]"
-    >
-      {/* Background Crimson Glow */}
-      <div
-        className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 h-96 w-[760px] rounded-full bg-red-900/20 blur-[150px]"
-        aria-hidden="true"
-      />
+    <section id="contact" className="w-full overflow-hidden">
+      {/* Vivid Red Contact Band (matching STRONG IDEAS NEED DIRECTION) */}
+      <div className="bg-[#AE0909] px-5 py-16 sm:px-8 sm:py-24 text-white">
+        <div className="mx-auto max-w-[1440px]">
+          {/* Top Editorial Bar */}
+          <div className="mb-12 flex items-center justify-between border-b border-white/25 pb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-white/85">
+            <span>^09 Inquiries</span>
+            <span className="inline-flex h-5 items-center rounded-full border border-white/60 px-2.5 text-[10px] font-bold">
+              ST
+            </span>
+            <span>Open to Work</span>
+          </div>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 py-20 sm:px-8">
-        {/* Dramatic Heading */}
-        <Motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.55, ease: "easeOut" }}
-          className="mb-14 text-center"
-        >
-          <p className="mb-2 font-mono text-xs uppercase tracking-[0.3em] text-red-500">
-            Direct Line // Inquiries
-          </p>
-          <h1 className="font-display text-4xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-[0.06em] text-[#F5EFEA]">
-            LET&apos;S CONNECT
-          </h1>
-          <div className="mx-auto mt-3 h-[2px] w-28 bg-gradient-to-r from-transparent via-red-600 to-transparent" />
-        </Motion.div>
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-end">
+            {/* Left Bold White Statement */}
+            <Motion.div
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.55 }}
+              className="lg:col-span-6"
+            >
+              <h1 className="font-display text-3xl sm:text-5xl md:text-6xl font-bold uppercase leading-[1.04] tracking-[-0.03em] text-white">
+                STRONG
+                <span className="block">IDEAS NEED</span>
+                <span className="block">DIRECTION</span>
+              </h1>
+              <p className="mt-6 max-w-md text-sm leading-relaxed text-white/85">
+                Have a question, project idea, or collaboration in mind? I’m
+                always open to discussing new opportunities and meaningful work.
+              </p>
+            </Motion.div>
 
-        {/* Main Contact Grid */}
-        <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12">
-          {/* Left Callout Card */}
-          <Motion.div
-            initial={{ opacity: 0, x: -24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.55, ease: "easeOut" }}
-            className="md:col-span-7 rounded-2xl border border-red-900/45 bg-[#120C0E] p-6 sm:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.8)]"
-          >
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-red-400">
-              Open Channel
-            </p>
-            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#F5EFEA]">
-              Got a project or opportunity?
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#C9C0BB]">
-              Have a question, project idea, or collaboration in mind? I’m
-              always open to discussing new opportunities and meaningful work.
-            </p>
+            {/* Right Hairline Contact Channels + Chrome Disc */}
+            <Motion.div
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.55, delay: 0.1 }}
+              className="lg:col-span-6 flex items-end gap-6"
+            >
+              <div className="flex-1 border-b border-white/30">
+                {contactChannels.map((item) => (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target={item.external ? "_blank" : undefined}
+                    rel={item.external ? "noopener noreferrer" : undefined}
+                    aria-label={item.label}
+                    className="group flex min-h-[56px] items-center justify-between border-t border-white/30 py-3 transition-colors duration-200 hover:bg-black/20 px-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  >
+                    <div className="flex items-baseline gap-3">
+                      <span className="font-mono text-[10px] text-white/75">
+                        {item.code}
+                      </span>
+                      <span className="font-display text-sm sm:text-base font-bold uppercase tracking-tight">
+                        {item.label}
+                      </span>
+                    </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a
-                href="mailto:shekhartayade410@gmail.com?subject=Portfolio%20Contact&body=Hi%20Shekhar,"
-                className="inline-flex min-h-[48px] items-center gap-2.5 rounded-xl bg-red-700 px-6 py-3 text-sm font-bold uppercase tracking-wider text-white shadow-[0_8px_24px_rgba(185,28,28,0.45)] transition-colors duration-200 hover:bg-red-600 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
-              >
-                <Mail className="h-4 w-4" aria-hidden="true" />
-                <span>Send Me an Email</span>
-              </a>
-            </div>
-          </Motion.div>
+                    <div className="flex items-center gap-2">
+                      <span className="hidden sm:inline font-mono text-xs text-white/80">
+                        {item.value}
+                      </span>
+                      <ArrowUpRight
+                        className="h-4 w-4 text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden="true"
+                      />
+                    </div>
+                  </a>
+                ))}
+              </div>
 
-          {/* Right Social Syndicate Links */}
-          <Motion.div
-            initial={{ opacity: 0, x: 24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.55, delay: 0.1, ease: "easeOut" }}
-            className="md:col-span-5 flex flex-col gap-4"
-          >
-            {socials.map((social) => (
-              <a
-                key={social.name}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={social.name}
-                className="group flex min-h-[68px] items-center justify-between rounded-2xl border border-red-900/45 bg-[#120C0E] px-5 py-4 transition-colors duration-200 hover:border-red-600 hover:bg-[#1A0F13] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
-              >
-                <div className="flex items-center gap-4">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-red-800/50 bg-red-950/60 text-red-400 transition-colors duration-200 group-hover:bg-red-700 group-hover:text-white">
-                    {social.icon}
-                  </span>
-                  <div>
-                    <p className="font-display text-base font-bold text-[#F5EFEA]">
-                      {social.name}
-                    </p>
-                    <p className="font-mono text-xs text-[#9C928D]">
-                      {social.handle}
-                    </p>
-                  </div>
-                </div>
-                <ArrowUpRight
-                  className="h-5 w-5 text-[#8F8580] transition-colors duration-200 group-hover:text-red-400"
-                  aria-hidden="true"
-                />
-              </a>
-            ))}
-          </Motion.div>
+              <span
+                className="chrome-disc hidden sm:inline-block h-16 w-16 shrink-0 rounded-full"
+                aria-hidden="true"
+              />
+            </Motion.div>
+          </div>
         </div>
       </div>
 
