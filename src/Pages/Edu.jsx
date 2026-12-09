@@ -1,176 +1,134 @@
-import React, { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/all";
-import education from "../assets/education.jpg";
+import React from "react";
+import { motion as Motion } from "motion/react";
+import { GraduationCap } from "lucide-react";
+import educationImg from "../assets/education.jpg";
+
+const educationList = [
+  {
+    degree: "Bachelor of Technology (B.TECH) - ECE",
+    institution: "Maharashtra Institute of Technology",
+    period: "2023 - 2027 | CSN, MH",
+    description:
+      "Currently pursuing B.Tech in Electronics & Computer Engineering, gaining a strong foundation in core electronics & CS disciplines.",
+    score: "CGPA: 8.31",
+    slicePos: "0% center",
+  },
+  {
+    degree: "MERN Stack Web Development",
+    institution: "Physics Wallah",
+    period: "2022 - 2023",
+    description:
+      "Completed comprehensive MERN Stack training, building real-world projects with MongoDB, Express, React & Node.js.",
+    score: "Full-Stack Track",
+    slicePos: "50% center",
+  },
+  {
+    degree: "12th HSC – Science Stream (Maharashtra State Board)",
+    institution: "Vivekanand College",
+    period: "2021 - 2022 | CSN, MH",
+    description:
+      "Completed Higher Secondary Certificate in Science stream with a strong foundation in Physics, Chemistry, and Mathematics.",
+    score: "GPA: 75%",
+    slicePos: "100% center",
+  },
+];
 
 const Edu = () => {
-  const eduWrapperRef = useRef(null);
-
-  useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-
-    const eduWrapper = eduWrapperRef.current;
-    const slices = eduWrapper.querySelectorAll(".edu-slice");
-    const cardsContainer = eduWrapper.querySelector(".edu-cards");
-    const cards = eduWrapper.querySelectorAll(".edu-card");
-
-    gsap.to(".heading", {
-      opacity: 0.9,
-      scale: 0.9,
-      duration: 1.3,
-      ease: "power2.out",
-      scrollTrigger: {
-        trigger: "#edu",
-        start: "top 80%",
-        once: true,
-        toggleActions: "restart none none none"
-      }
-    })
-
-    // Get tallest card height and set wrapper height
-    let maxCardHeight = 0;
-    cards.forEach((card) => {
-      const h = card.offsetHeight;
-      if (h > maxCardHeight) maxCardHeight = h;
-    });
-    eduWrapper.style.height = `${maxCardHeight}px`;
-    eduWrapper.style.position = "relative";
-    eduWrapper.style.overflow = "hidden";
-    eduWrapper.style.perspective = "1500px";
-
-    // Set slices initial state
-    gsap.set(slices, {
-      position: "absolute",
-      top: 0,
-      left: (i) => `${i * 33.33}%`,
-      width: "33.33%",
-      height: "100%",
-      backfaceVisibility: "hidden",
-      transformOrigin: "center center",
-    });
-
-    // Set cards container (flex with gap, hidden initially)
-    gsap.set(cardsContainer, {
-      display: "flex",
-      gap: "1.5rem",
-      justifyContent: "space-around",
-      opacity: 0,
-      pointerEvents: "none",
-      position: "absolute",
-      top: 0,
-      left: 0,
-      width: "100%",
-      height: "100%",
-    });
-
-    // Set individual cards behind slices
-    gsap.set(cards, {
-      rotateY: 0,
-      opacity: 1,
-      flex: "1 1 0",
-    });
-
-    // Timeline triggered when section appears
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: "#edu",
-        start: "top 70%",
-        once: true,
-      },
-    });
-
-    // 1️⃣ Slightly split slices apart
-    tl.to(slices, {
-      x: (i) => (i === 0 ? "-8%" : i === 2 ? "8%" : "0%"),
-      duration: 2,
-      ease: "power2.out",
-    })
-      // 2️⃣ Flip slices in place
-      .to(
-        slices,
-        {
-          rotateY: 180,
-          stagger: 0.2,
-          duration: 0.9,
-          ease: "power2.inOut",
-        },
-        "-=0.2"
-      )
-      // 3️⃣ Reveal cards container with gap
-      .to(
-        cardsContainer,
-        {
-          opacity: 1,
-          pointerEvents: "auto",
-          duration: 1,
-          ease: "power2.out",
-        },
-        "-=0.6"
-      );
-  }, []);
-
   return (
     <section
       id="edu"
-      className="relative w-full bg-[#5F9598] py-12 flex flex-col justify-center items-center text-black"
+      className="relative w-full overflow-hidden bg-[#0A0607] px-4 py-20 sm:px-8"
     >
-      <h1 className="heading text-8xl font-extrabold text-center">EDUCATION</h1>
-      <p className="text-[15px] font-serif text-center mb-10">
-        Building Knowledge Step by Step
-      </p>
+      <div
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-96 w-[680px] rounded-full bg-red-900/15 blur-[140px]"
+        aria-hidden="true"
+      />
 
-      {/* Image slices container */}
-      <div className="edu-wrapper w-[80%]" ref={eduWrapperRef}>
-        {[0, 1, 2].map((i) => (
-          <div
-            key={i}
-            className="edu-slice rounded-xl"
-            style={{
-              backgroundImage: `url(${education})`,
-              backgroundSize: "300% 100%",
-              backgroundPosition: `${i * 50}% center`,
-              backgroundRepeat: "no-repeat",
-            }}
-          ></div>
-        ))}
+      <div className="relative z-10 mx-auto max-w-6xl">
+        <Motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.55, ease: "easeOut" }}
+          className="mb-14 text-center"
+        >
+          <p className="mb-2 font-mono text-xs uppercase tracking-[0.3em] text-red-500">
+            Foundation // Credentials
+          </p>
+          <h1 className="font-display text-4xl sm:text-7xl md:text-8xl font-black tracking-[0.08em] text-[#F5EFEA]">
+            EDUCATION
+          </h1>
+          <div className="mx-auto mt-3 h-[2px] w-24 bg-gradient-to-r from-transparent via-red-600 to-transparent" />
+          <p className="mt-4 text-sm sm:text-base text-[#B5ACA6]">
+            Building Knowledge Step by Step
+          </p>
+        </Motion.div>
 
-        {/* Cards container behind slices */}
-        <div className="edu-cards">
-          <div className="edu-card h-100 shadow-lg rounded-2xl bg-[#F3F4F4] border-gray-200 flex flex-col justify-center gap-3 p-5">
-            <h3 className="text-xl font-bold mt-4">
-              Bachelor of Technology (B.TECH) - ECE
-            </h3>
-            <p className="text-lg font-base">Maharashtra Institute of Technology</p>
-            <p className="text-lg font-base">2023-2027 | CSN , MH</p>
-            <p className="text-md">
-              Currently pursuing B.Tech in Electronics & Computer Engineering,
-              gaining strong foundation in core electronics & CS disciplines.
-            </p>
-            <p className="text-md">CGPA: 8.31</p>
-          </div>
+        <div className="perspective grid grid-cols-1 gap-6 md:grid-cols-3">
+          {educationList.map((edu, index) => (
+            <Motion.article
+              key={edu.degree}
+              initial={{ opacity: 0, rotateX: 12, y: 28 }}
+              whileInView={{ opacity: 1, rotateX: 0, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.55,
+                delay: index * 0.12,
+                ease: "easeOut",
+              }}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-red-900/45 bg-[#120C0E] shadow-[0_18px_45px_rgba(0,0,0,0.75)] transition-colors duration-200 hover:border-red-600/70"
+            >
+              {/* Crimson-noir sliced header visual */}
+              <div className="relative h-28 w-full overflow-hidden border-b border-red-900/40 bg-[#080506]">
+                <div
+                  className="h-full w-full opacity-45 grayscale contrast-125 transition-transform duration-500 group-hover:scale-105"
+                  style={{
+                    backgroundImage: `url(${educationImg})`,
+                    backgroundSize: "300% 100%",
+                    backgroundPosition: edu.slicePos,
+                    backgroundRepeat: "no-repeat",
+                  }}
+                  aria-hidden="true"
+                />
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-[#120C0E] via-red-950/45 to-transparent"
+                  aria-hidden="true"
+                />
+                <div className="absolute bottom-3 left-5 flex items-center gap-2">
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-red-700/60 bg-red-950/80 text-red-400">
+                    <GraduationCap className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <span className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-red-300">
+                    0{index + 1}
+                  </span>
+                </div>
+              </div>
 
-          <div className="edu-card h-100 shadow-lg rounded-2xl bg-[#F3F4F4] border-gray-200 flex flex-col justify-center gap-3 p-5">
-            <h3 className="text-xl font-semibold -mt-10">MERN Stack Web Development</h3>
-            <p className="text-lg font-medium">Physics Wallah</p>
-            <p className="text-lg">2022-2023</p>
-            <p className="text-md">
-              Completed comprehensive MERN Stack training, building real-world
-              projects with MongoDB, Express, React & Node.js.
-            </p>
-          </div>
+              {/* Card Body */}
+              <div className="flex flex-1 flex-col justify-between p-6">
+                <div>
+                  <h3 className="font-display text-lg sm:text-xl font-bold leading-snug text-[#F5EFEA]">
+                    {edu.degree}
+                  </h3>
+                  <p className="mt-2 text-sm font-semibold text-red-400">
+                    {edu.institution}
+                  </p>
+                  <p className="mt-1 font-mono text-xs text-[#8F8580]">
+                    {edu.period}
+                  </p>
+                  <p className="mt-4 text-sm leading-relaxed text-[#C9C0BB]">
+                    {edu.description}
+                  </p>
+                </div>
 
-          <div className="edu-card h-100 shadow-lg rounded-2xl bg-[#F3F4F4] border-gray-200 flex flex-col justify-center gap-3 p-5">
-            <h3 className="text-xl font-semibold -mt-6">
-              12th HSC – Science Stream (Maharashtra State Board)
-            </h3>
-            <p className="text-lg font-medium">Vivekanand College</p>
-            <p className="text-lg">2021-2022 | CSN , MH</p>
-            <p className="text-md">
-              Completed Higher Secondary Certificate in Science stream, strong
-              foundation in Physics, Chemistry, Maths.
-            </p>
-            <p className="text-md">GPA: 75%</p>
-          </div>
+                <div className="mt-6 border-t border-red-950/70 pt-4">
+                  <span className="inline-block rounded-md border border-red-800/50 bg-red-950/50 px-3 py-1 font-mono text-xs font-semibold text-red-200">
+                    {edu.score}
+                  </span>
+                </div>
+              </div>
+            </Motion.article>
+          ))}
         </div>
       </div>
     </section>

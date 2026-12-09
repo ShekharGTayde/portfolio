@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "ui-ux-pro-max": {
+      "commit": "595eabf38537b79382c29f56f585cfc69e9052c9",
+      "computedHash": "d5603f0cf12c8d27d0d779baebb6b5f3afe5e85c6baa499e33131b90502a844e",
+      "skillPath": "skills/ui-ux-pro-max/SKILL.md",
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

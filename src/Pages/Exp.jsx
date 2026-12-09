@@ -1,7 +1,5 @@
-import React, { useEffect, useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { ScrollTrigger } from "gsap/all";
-import gsap from "gsap";
+import React, { useRef } from "react";
+import { motion as Motion, useScroll, useTransform } from "motion/react";
 
 const experiences = [
   {
@@ -9,136 +7,125 @@ const experiences = [
     company: "Pouranik (GSSOC-2025)",
     duration: "June 2025",
     details:
-      "Pouranik is a digital library platform aimed at providing easy access to educational and cultural resources. It allows users to browse, read, and contribute content digitally, making knowledge more accessible.Contributed to the development and improvement of the Pouranik project as part of GSSoC"
+      "Pouranik is a digital library platform aimed at providing easy access to educational and cultural resources. It allows users to browse, read, and contribute content digitally, making knowledge more accessible. Contributed to the development and improvement of the Pouranik project as part of GSSoC.",
   },
   {
     role: "Public Relation Lead Intern",
     company: "Training & Placement Cell, MITS",
     duration: "June 2025 - Present",
     details:
-      "Managed PR activities, coordinated events, and promoted the cell through communication channels.Coordinate with companies, student coordinators, and mentors to ensure smooth communication and event execution.Promote engagement and participation in training sessions, mock interviews, and recruitment drives."
-  }
+      "Managed PR activities, coordinated events, and promoted the cell through communication channels. Coordinated with companies, student coordinators, and mentors to ensure smooth communication and event execution. Promoted engagement and participation in training sessions, mock interviews, and recruitment drives.",
+  },
 ];
 
-const ExpItem = ({ exp, index, scrollYProgress }) => {
-  const start = index * 0.35;
-  const end = start + 0.25;
-
-  const opacity = useTransform(scrollYProgress, [start, end], [0, 1]);
-  const x = useTransform(scrollYProgress, [start, end], [60, 0]);
-  const scale = useTransform(scrollYProgress, [start, end], [0.95, 1]);
-
+const ExpItem = ({ exp, index }) => {
   return (
-   <div className="relative flex items-start gap-2 md:gap-12 py-8 mr-1.5 md:py-10">
-      
-      {/* Timeline Axis */}
-      <div className="relative w-10 flex justify-center">
-        
-        {/* Dot */}
-        <motion.div
-          style={{ opacity, scale }}
-          className="absolute w-5 h-5 left-[-2.2px] top-12 bg-gray-900 rounded-full z-10"
-        />
-
-        {/* Connector */}
-        <motion.div
-          style={{ opacity }}
-          className="absolute top-14 left-[30px] rounded-2xl w-[50px] h-1.5 bg-gray-900"
-        />
-      </div>
-
-      {/* Card */}
-      <motion.div
-        style={{ opacity, x, scale }}
-        className="bg-[#5F9598] border border-gray-200 rounded-2xl p-10 w-[300px] shadow-lg md:w-[800px] h-max"
+    <Motion.div
+      initial={{ opacity: 0, x: 28 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: 0.5, delay: index * 0.1, ease: "easeOut" }}
+      className="relative pl-10 sm:pl-14 pb-10 last:pb-0"
+    >
+      {/* Timeline Crimson Node */}
+      <span
+        className="absolute left-[7px] sm:left-[11px] top-7 z-10 flex h-4 w-4 items-center justify-center rounded-full border-2 border-red-500 bg-[#060506] shadow-[0_0_12px_rgba(220,38,38,0.8)]"
+        aria-hidden="true"
       >
-        <h3 className="text-2xl font-bold text-gray-900">
+        <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
+      </span>
+
+      {/* Horizontal connector */}
+      <span
+        className="absolute left-[23px] sm:left-[27px] top-[35px] h-[2px] w-4 sm:w-7 bg-gradient-to-r from-red-600 to-red-900/40"
+        aria-hidden="true"
+      />
+
+      {/* Experience Dossier Card */}
+      <article className="rounded-2xl border border-red-900/45 bg-[#120C0E] p-6 sm:p-8 shadow-[0_16px_40px_rgba(0,0,0,0.7)] transition-colors duration-200 hover:border-red-600/70">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <span className="rounded border border-red-800/50 bg-red-950/60 px-3 py-1 font-mono text-xs font-medium uppercase tracking-[0.18em] text-red-300">
+            {exp.duration}
+          </span>
+          <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#8F8580]">
+            Record // 0{index + 1}
+          </span>
+        </div>
+
+        <h3 className="font-display text-xl sm:text-2xl font-bold tracking-wide text-[#F5EFEA]">
           {exp.role}
         </h3>
 
-        <p className="text-lg text-gray-600 mt-4 font-semibold">
-          {exp.company} | {exp.duration}
+        <p className="mt-1.5 text-sm sm:text-base font-semibold text-red-400">
+          {exp.company}
         </p>
 
-        <p className="text-gray-700 mt-4 text-[15px] leading-relaxed">
+        <p className="mt-4 text-sm sm:text-[15px] leading-relaxed text-[#C9C0BB]">
           {exp.details}
         </p>
-      </motion.div>
-    </div>
+      </article>
+    </Motion.div>
   );
 };
 
-
-
 const Exp = () => {
-  const ref = useRef(null);
+  const sectionRef = useRef(null);
 
   const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start center", "end center"]
+    target: sectionRef,
+    offset: ["start 75%", "end 70%"],
   });
 
-useEffect(()=>{
-  gsap.registerPlugin(ScrollTrigger);
-  gsap.to(".heading", {
-    opacity:0.9,
-    scale:0.9,
-    duration:1.3,
-    ease:"power2.out",
-    scrollTrigger:{
-      trigger:"#exp",
-      start:"top 80%",
-      once:true,
-      toggleActions:"restart none none none"
-    }
-})
-},[])
-   
-  const lineHeight = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+  const lineScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   return (
     <section
-      ref={ref}
+      ref={sectionRef}
       id="exp"
-      className="relative w-full bg-[#F3F4F4] pt-12.8 pb-4  flex justify-center"
+      className="relative w-full overflow-hidden border-t border-red-950/60 bg-[#060506] px-4 py-20 sm:px-8"
     >
-      <div className="relative max-w-4xl w-full">
+      <div className="relative z-10 mx-auto max-w-4xl">
         {/* Heading */}
-        <h1 className="heading text-8xl font-extrabold text-center mt-7 ">
-          EXPERIENCE
-        </h1>
-        <p className=" text-[15px] font-serif text-center mb-6">
-          Early in experience. Strong in skills
-        </p>
+        <Motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.55, ease: "easeOut" }}
+          className="mb-14 text-center"
+        >
+          <p className="mb-2 font-mono text-xs uppercase tracking-[0.3em] text-red-500">
+            Service // Track Record
+          </p>
+          <h1 className="font-display text-4xl sm:text-7xl md:text-8xl font-black tracking-[0.08em] text-[#F5EFEA]">
+            EXPERIENCE
+          </h1>
+          <div className="mx-auto mt-3 h-[2px] w-24 bg-gradient-to-r from-transparent via-red-600 to-transparent" />
+          <p className="mt-4 text-sm sm:text-base text-[#B5ACA6]">
+            Early in experience. Strong in skills
+          </p>
+        </Motion.div>
 
         {/* Timeline */}
-        <div className="relative flex">
-          {/* Vertical Line */}
-          <div className="relative w-5 flex justify-center">
-            <div className="absolute ml-6 top-0 w-[5px] h-full bg-gray-300">
-              <motion.div
-                style={{ height: lineHeight }}
-                className="w-full bg-gray-900 origin-top"
-              />
-            </div>
+        <div className="relative">
+          {/* Background Rail */}
+          <div
+            className="absolute left-[14px] sm:left-[18px] top-0 bottom-0 w-[2px] bg-red-950/70"
+            aria-hidden="true"
+          >
+            <Motion.div
+              style={{ scaleY: lineScaleY }}
+              className="h-full w-full origin-top bg-gradient-to-b from-red-500 via-red-600 to-red-800 shadow-[0_0_12px_rgba(220,38,38,0.6)]"
+            />
           </div>
 
-          {/* Cards */}
-          <div className="flex flex-col ">
+          <div className="flex flex-col">
             {experiences.map((exp, i) => (
-              <ExpItem
-                key={i}
-                exp={exp}
-                index={i}
-                scrollYProgress={scrollYProgress}
-              />
+              <ExpItem key={exp.role} exp={exp} index={i} />
             ))}
           </div>
         </div>
       </div>
     </section>
-    
-      
   );
 };
 
